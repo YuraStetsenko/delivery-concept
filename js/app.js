@@ -71,12 +71,6 @@
       v._d = Math.min(...v._dists);
     });
   }
-  const subText = (v) => {
-    const n = v.addrs.length;
-    const near = me && isFinite(v._d) ? distText(v._d) + " · " : "";
-    if (n === 1) return near + v.addrs[0];
-    return near ? `${near}найближча з ${n} адрес` : `${n} ${plural(n, "адреса", "адреси", "адрес")} у Львові`;
-  };
   const mapUrl = (a) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Львів, " + a)}`;
   const initials = (name) => name.replace(/[^\p{L}\p{N} ]/gu, "").split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
@@ -244,7 +238,7 @@
       <button class="fav" type="button" data-fav="${v.id}" aria-pressed="${isFav}" aria-label="${isFav ? "Прибрати з обраного" : "Додати в обране"}: ${esc(v.name)}">${icon("heart")}</button>
       <div class="card__head">
         <h3 class="card__title"><a class="card__link" href="#v${v.id}">${esc(v.name)}</a></h3>
-        <p class="card__meta"><span class="st st--${st.key}">${st.short}</span><span class="card__addr">${esc(subText(v))}</span></p>
+        <p class="card__meta"><span class="st st--${st.key}">${st.short}</span></p>
       </div>
       <div class="terms">
         ${v.promo ? `<span class="term term--promo">Акція</span>` : ""}
