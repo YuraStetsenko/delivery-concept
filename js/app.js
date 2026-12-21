@@ -53,7 +53,27 @@
     return { text: a === b ? `Доставка ${money(a)}` : `Доставка ${a}–${money(b)}`, free: false };
   }
   const freeText = (v) => (v.free && !(v.fee && v.fee[1] === 0) ? `Безкоштовно від ${money(v.free)}` : "");
-  const subText = (v) => (v.addrs.length === 1 ? v.addrs[0] : `${v.addrs.length} ${plural(v.addrs.length, "адреса", "адреси", "адрес")} у Львові`);
+  /* ---------- "nearest to me": straight-line distance to the closest branch ---------- */
+  let me = null;
+  const km = (a, b) => {
+    const r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLo = (b[1] - a[1]) * r;
+    const h = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) ** 2;
+    return 12742 * Math.asin(Math.sqrt(h));
+  };
+  const distText = (d) => (d < 1 ? `${Math.max(50, Math.round(d * 20) * 50)} м` : `${d.toFixed(d < 10 ? 1 : 0).replace(".", ",")} км`);
+  function setMe(lat, lng) {
+    me = [lat, lng];
+    VENUES.forEach((v) => {
+      v._dists = v.addrs.map((_, i) => (v.geo && v.geo[i] ? km(me, v.geo[i]) : Infinity));
+      v._d = Math.min(...v._dists);
+    });
+  }
+  const subText = (v) => {
+    const n = v.addrs.length;
+    const near = me && isFinite(v._d) ? distText(v._d) + " · " : "";
+    if (n === 1) return near + v.addrs[0];
+    return near ? `${near}найближча з ${n} адрес` : `${n} ${plural(n, "адреса", "адреси", "адрес")} у Львові`;
+  };
   const mapUrl = (a) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Львів, " + a)}`;
   const initials = (name) => name.replace(/[^\p{L}\p{N} ]/gu, "").split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
@@ -116,7 +136,27 @@
       render(true);
     })
   );
-  $("#sort").addEventListener("change", (e) => { state.sort = e.target.value; render(true); });
+  const sortSel = $("#sort");
+  sortSel.addEventListener("change", () => {
+    if (sortSel.value !== "near" || me) { state.sort = sortSel.value; render(true); return; }
+    if (!navigator.geolocation) return nearFail();
+    toast("Визначаємо, де ви…");
+    navigator.geolocation.getCurrentPosition(
+      (p) => {
+        setMe(p.coords.latitude, p.coords.longitude);
+        if (sortSel.value !== "near") return;
+        state.sort = "near";
+        render(true);
+        toast(Math.min(...VENUES.map((v) => v._d)) > 30 ? "Схоже, ви не у Львові: відстані рахуємо від вашого місця" : "Спершу заклади, найближчі до вас");
+      },
+      nearFail,
+      { timeout: 10000, maximumAge: 300000 }
+    );
+  });
+  function nearFail() {
+    sortSel.value = state.sort;
+    toast("Не вдалося визначити, де ви. Дозвольте браузеру доступ до геолокації");
+  }
 
   /* ---------- search (hero + sticky mini search stay in sync) ---------- */
   const q1 = $("#q"), q2 = $("#q2"), qClear = $("#qClear");
@@ -160,6 +200,7 @@
       fee: (a, b) => (a.fee ? a.fee[0] : inf) - (b.fee ? b.fee[0] : inf) || a.rank - b.rank,
       free: (a, b) => freeKey(a) - freeKey(b) || a.rank - b.rank,
       az: (a, b) => a.name.localeCompare(b.name, "uk"),
+      near: (a, b) => a._d - b._d || a.rank - b.rank,
     }[state.sort];
     function freeKey(v) { return v.fee && v.fee[1] === 0 ? 0 : v.free || inf; }
     list.sort(by);
@@ -226,7 +267,7 @@
     lastKey = keyOf(lastList);
     updateMore(lastList);
   });
-  const keyOf = (list) => list.map((v) => v.id + status(v).short).join(",") + "|" + [...favs].join(",") + "|" + limit;
+  const keyOf = (list) => list.map((v) => v.id + status(v).short).join(",") + "|" + [...favs].join(",") + "|" + limit + "|" + me;
 
   function render(userAction) {
     if (userAction) limit = FIRST;
@@ -274,6 +315,11 @@
   });
 
   /* ---------- details sheet ---------- */
+  // once we know where the visitor is, the closest branch comes first
+  const addrOrder = (v) => {
+    const idx = v.addrs.map((_, i) => i);
+    return me ? idx.sort((i, j) => v._dists[i] - v._dists[j]) : idx;
+  };
   const sheet = $("#sheet"), sheetBody = $("#sheetBody");
   function openSheet(v) {
     const st = status(v);
@@ -295,7 +341,7 @@
           <div><small>Акції</small><b>${v.promo ? "Діють зараз" : "—"}</b></div>
         </div>
         <h4>${v.addrs.length === 1 ? "Адреса" : `Адреси · ${v.addrs.length}`}</h4>
-        <ul class="addr">${v.addrs.map((a) => `<li><a href="${mapUrl(a)}" target="_blank" rel="noopener">${icon("pin")}${esc(a)}</a></li>`).join("")}</ul>
+        <ul class="addr">${addrOrder(v).map((i) => `<li><a href="${mapUrl(v.addrs[i])}" target="_blank" rel="noopener">${icon("pin")}${esc(v.addrs[i])}${me && isFinite(v._dists[i]) ? `<small class="addr__d">${distText(v._dists[i])}</small>` : ""}</a></li>`).join("")}</ul>
         ${v.phones.length ? `<h4>Телефон</h4><ul class="addr">${v.phones.map((p) => `<li><a href="tel:${p.tel}">${icon("phone")}${esc(p.label)}</a></li>`).join("")}</ul>` : ""}
         ${v.tags.length ? `<h4>Що тут є</h4><div class="tags">${v.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
         ${v.ig || v.fb ? `<h4>Соцмережі</h4><div class="socials">
