@@ -207,7 +207,7 @@
     </article>`;
   }
 
-  const FIRST = 5, PAGE = 24;
+  const FIRST = 4, PAGE = 24;
   let limit = FIRST;
   let lastKey = "";
   let lastList = [];
