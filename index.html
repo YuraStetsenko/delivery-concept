@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Доставка з ресторанів Львова: концепт</title>
+<meta name="description" content="Концепт сайту служби доставки: каталог ресторанів Львова з пошуком і фільтрами.">
+<meta name="theme-color" content="#151C22">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='22' cy='20' r='15' fill='%23E12651'/%3E%3Cpath d='M16 20h11m-4-4 4 4-4 4' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" fill="currentColor"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.2 1.3-.2 1.6l4.8 1.5 1.8 5.6c.2.7.4.9.9.9.4 0 .6-.2.9-.4l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.2zM9.3 13.6l9.1-5.8c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3z" fill="currentColor"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v7h4v-7h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z" fill="currentColor"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 3.5v17c0 .8.9 1.3 1.6.9l14.5-8.5c.7-.4.7-1.4 0-1.8L6.6 2.6C5.9 2.2 5 2.7 5 3.5z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
+
+<p class="concept-bar">Концепт сайту від YuArt Agency · сервіс вигаданий, замовлення не приймаються</p>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="brand" href="#top" aria-label="На початок">
+      <span class="logo-ph" aria-hidden="true">логотип</span>
+      <span class="brand__name">Назва</span>
+      <span class="brand__city">Львів</span>
+    </a>
+    <nav class="topnav" aria-label="Розділи">
+      <a href="#catalog">Заклади</a>
+      <a href="#how">Як це працює</a>
+      <a href="#partners">Ресторанам</a>
+      <a href="#couriers">Кур'єрам</a>
+    </nav>
+    <a class="btn btn--app" href="#" data-demo="app">
+      <svg><use href="#i-play"/></svg><span>Застосунок</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="hero__lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap hero__in">
+    <p class="hero__eyebrow"><span class="dot"></span><span id="openNowHero">Заклади працюють</span></p>
+    <h1>Улюблені ресторани Львова — <em>з доставкою до дверей</em></h1>
+    <p class="hero__lead">Оберіть заклад, замовте на його сайті чи телефоном, а наш кур'єр швидко привезе замовлення в термосумці.</p>
+
+    <form class="search" role="search" onsubmit="return false">
+      <svg class="search__icon"><use href="#i-search"/></svg>
+      <input id="q" type="search" placeholder="Заклад, страва чи кухня: хінкалі, піца, суші…" autocomplete="off" aria-label="Пошук закладу чи страви">
+      <button type="button" class="search__clear" id="qClear" aria-label="Очистити пошук" hidden><svg><use href="#i-x"/></svg></button>
+    </form>
+    <div class="hero__try">
+      <span>Часто шукають:</span>
+      <button type="button" data-q="хінкалі">хінкалі</button>
+      <button type="button" data-q="піца">піца</button>
+      <button type="button" data-q="суші">суші</button>
+      <button type="button" data-q="сніданок">сніданки</button>
+      <button type="button" data-q="бургер">бургери</button>
+    </div>
+
+    <ul class="hero__facts">
+      <li><b id="factCount">89</b><span>закладів у каталозі</span></li>
+      <li><b>≈40 хв</b><span>доставка по місту</span></li>
+      <li><b id="factHours">10:00–22:00</b><span>години доставки</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="how" id="how" aria-labelledby="howTitle">
+  <div class="wrap">
+    <h2 id="howTitle" class="sr-only">Як це працює</h2>
+    <ol class="steps">
+      <li><span class="steps__n">1</span><div><b>Оберіть заклад</b><p>Фільтруйте за кухнею, ціною доставки чи тим, що відчинено зараз.</p></div></li>
+      <li><span class="steps__n">2</span><div><b>Замовте напряму</b><p>На сайті ресторану або телефоном: меню й ціни завжди актуальні.</p></div></li>
+      <li><span class="steps__n">3</span><div><b>Отримайте гарячим</b><p>Наш кур'єр забере замовлення й привезе до дверей.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="catalog" id="catalog" aria-labelledby="catTitle">
+  <div class="filters" id="filters">
+    <div class="wrap">
+      <div class="mini-search">
+        <svg><use href="#i-search"/></svg>
+        <input id="q2" type="search" placeholder="Пошук закладу чи страви" autocomplete="off" aria-label="Пошук закладу чи страви">
+      </div>
+      <div class="chips" id="chips" role="tablist" aria-label="Кухні"></div>
+      <div class="m-row" id="mRow">
+        <label class="m-sel"><span class="sr-only">Кухня</span><select id="catSel"></select></label>
+      </div>
+      <div class="toggles">
+        <button type="button" class="tgl" data-tgl="open" aria-pressed="false"><span class="dot dot--live"></span><span class="l-full">Відчинено зараз</span><span class="l-short">Відчинені</span></button>
+        <button type="button" class="tgl" data-tgl="free" aria-pressed="false"><span class="l-full">Безкоштовна доставка</span><span class="l-short">Безкоштовно</span></button>
+        <button type="button" class="tgl" data-tgl="promo" aria-pressed="false">Акції</button>
+        <button type="button" class="tgl" data-tgl="fav" aria-pressed="false" aria-label="Обране"><svg><use href="#i-heart"/></svg><span class="l-full">Обране</span> <span class="tgl__n" id="favN"></span></button>
+        <label class="sort m-sel" id="sortLabel">
+          <span class="sr-only">Сортування</span>
+          <select id="sort">
+            <option value="rank">Популярні</option>
+            <option value="fee">Дешевша доставка</option>
+            <option value="free">Нижчий поріг безкоштовної</option>
+            <option value="az">За назвою</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="catalog__head">
+      <h2 id="catTitle"><span id="resTitle">Усі заклади</span> <span class="catalog__count" id="resCount"></span></h2>
+      <button type="button" class="btn btn--ghost" id="lucky"><svg><use href="#i-dice"/></svg><span>Не можу обрати</span></button>
+    </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <div class="more"><button type="button" class="btn btn--ghost" id="more" hidden></button></div>
+    <div class="empty" id="empty" hidden>
+      <svg><use href="#i-plate"/></svg>
+      <p><b>Тут поки порожньо</b><br><span id="emptyText">Спробуйте іншу назву або приберіть кілька фільтрів.</span></p>
+      <button type="button" class="btn btn--primary" id="resetAll">Показати всі заклади</button>
+    </div>
+  </div>
+</section>
+
+<section class="faq" aria-labelledby="faqTitle">
+  <div class="wrap faq__in">
+    <div>
+      <h2 id="faqTitle">Коротко про доставку</h2>
+      <p class="muted">Залишилися питання? Пишіть у наш <a href="#" data-demo="tg">Telegram-чат</a>, відповімо.</p>
+    </div>
+    <div class="faq__list">
+      <details open><summary>Де оформити замовлення?</summary><p>На сайті закладу або за його телефоном: кнопки є в кожній картці. Ресторан готує страви, а ми відповідаємо за доставку.</p></details>
+      <details><summary>Скільки коштує доставка?</summary><p>Вартість указана в картці кожного закладу. Багато ресторанів доставляють безкоштовно від певної суми: її теж видно в картці.</p></details>
+      <details><summary>Куди ви доставляєте?</summary><p>По Львову, у радіусі приблизно 10 км від закладу. Точну адресу ресторан підтвердить під час замовлення.</p></details>
+      <details><summary>Як швидко привезуть?</summary><p>Кур'єр виїжджає, щойно страви готові, і доставляє по місту в середньому за 40 хвилин у будь-яку погоду.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="join" aria-label="Співпраця">
+  <div class="wrap join__in">
+    <article class="join__card join__card--dark" id="partners">
+      <p class="join__eyebrow">Ресторанам</p>
+      <h2>Ваша кухня — ми доставимо</h2>
+      <ul class="ticks">
+        <li><svg><use href="#i-check"/></svg>Ви готуєте, а кур'єрів надаємо ми</li>
+        <li><svg><use href="#i-check"/></svg>Страви доїжджають гарячими: у фірмових термосумках</li>
+        <li><svg><use href="#i-check"/></svg>Кур'єра викликаєте в нашому застосунку</li>
+        <li><svg><use href="#i-check"/></svg>Ваш заклад з'явиться в цьому каталозі</li>
+      </ul>
+      <a class="btn btn--primary" href="#" data-demo="tg"><svg><use href="#i-tg"/></svg>Обговорити співпрацю</a>
+    </article>
+    <article class="join__card" id="couriers">
+      <p class="join__eyebrow">Кур'єрам</p>
+      <h2>Їздиш містом? Заробляй з нами</h2>
+      <ul class="ticks">
+        <li><svg><use href="#i-check"/></svg>Працюйте на мото чи велосипеді</li>
+        <li><svg><use href="#i-check"/></svg>Брендована термосумка від нас</li>
+        <li><svg><use href="#i-check"/></svg>Кар'єрне зростання в команді</li>
+      </ul>
+      <div class="join__btns">
+        <a class="btn btn--dark" href="#" data-demo="tg"><svg><use href="#i-tg"/></svg>Написати в Telegram</a>
+        <a class="btn btn--ghost" href="#" data-demo="mail"><svg><use href="#i-mail"/></svg>Email</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__brand">
+      <span class="logo-ph" aria-hidden="true">логотип</span>
+      <div><b>Назва</b><span>Доставка з ресторанів · Львів</span></div>
+    </div>
+    <ul class="foot__links">
+      <li><a href="#" data-demo="tg"><svg><use href="#i-tg"/></svg>Чат для відгуків</a></li>
+      <li><a href="#" data-demo="tg"><svg><use href="#i-tg"/></svg>Партнерство</a></li>
+      <li><a href="#" data-demo="mail"><svg><use href="#i-mail"/></svg>Написати на пошту</a></li>
+      <li><a href="#" data-demo="app"><svg><use href="#i-play"/></svg>Застосунок для Android</a></li>
+    </ul>
+    <p class="foot__note">Меню, ціни й акції встановлюють заклади на своїх сайтах.<br>© <span id="year">2026</span> Назва</p>
+  </div>
+  <p class="concept">Концепт сайту служби доставки · YuArt Agency. Заклади, години й ціни наведено для прикладу.</p>
+</footer>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheetName">
+  <div class="sheet__body" id="sheetBody"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
