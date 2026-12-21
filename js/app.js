@@ -60,7 +60,10 @@
     const h = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) ** 2;
     return 12742 * Math.asin(Math.sqrt(h));
   };
-  const distText = (d) => (d < 1 ? `${Math.max(50, Math.round(d * 20) * 50)} м` : `${d.toFixed(d < 10 ? 1 : 0).replace(".", ",")} км`);
+  const distText = (d) => {
+    const m = Math.max(50, Math.round(d * 20) * 50);
+    return m < 1000 ? `${m} м` : `${d.toFixed(d < 10 ? 1 : 0).replace(".", ",")} км`;
+  };
   function setMe(lat, lng) {
     me = [lat, lng];
     VENUES.forEach((v) => {
@@ -137,26 +140,34 @@
     })
   );
   const sortSel = $("#sort");
+  // "nearest" is the default: the location is asked for on load, and until it comes the order is the popular one
   sortSel.addEventListener("change", () => {
     if (sortSel.value !== "near" || me) { state.sort = sortSel.value; render(true); return; }
-    if (!navigator.geolocation) return nearFail();
-    toast("Визначаємо, де ви…");
+    locate(false);
+  });
+  function locate(quiet) {
+    if (!navigator.geolocation) return nearFail(quiet);
+    if (!quiet) toast("Визначаємо, де ви…");
     navigator.geolocation.getCurrentPosition(
       (p) => {
         setMe(p.coords.latitude, p.coords.longitude);
         if (sortSel.value !== "near") return;
         state.sort = "near";
-        render(true);
-        toast(Math.min(...VENUES.map((v) => v._d)) > 30 ? "Схоже, ви не у Львові: відстані рахуємо від вашого місця" : "Спершу заклади, найближчі до вас");
+        render(!quiet);
+        if (Math.min(...VENUES.map((v) => v._d)) > 30) toast("Схоже, ви не у Львові: відстані рахуємо від вашого місця");
+        else if (!quiet) toast("Спершу заклади, найближчі до вас");
       },
-      nearFail,
+      () => nearFail(quiet),
       { timeout: 10000, maximumAge: 300000 }
     );
-  });
-  function nearFail() {
-    sortSel.value = state.sort;
-    toast("Не вдалося визначити, де ви. Дозвольте браузеру доступ до геолокації");
   }
+  // without a location the select falls back to what is actually shown
+  function nearFail(quiet) {
+    if (sortSel.value !== "near") return;
+    sortSel.value = state.sort;
+    if (!quiet) toast("Не вдалося визначити, де ви. Дозвольте браузеру доступ до геолокації");
+  }
+  locate(true);
 
   /* ---------- search (hero + sticky mini search stay in sync) ---------- */
   const q1 = $("#q"), q2 = $("#q2"), qClear = $("#qClear");
