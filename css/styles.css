@@ -435,3 +435,4 @@ h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em}
   .steps{padding:12px 0}
 }
 @media (max-width:420px){.hero__try button:nth-of-type(5){display:none}}
+[hidden]{display:none!important}

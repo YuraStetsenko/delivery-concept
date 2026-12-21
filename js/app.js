@@ -215,7 +215,8 @@
   function updateMore(list) {
     const rest = list.length - limit;
     moreBtn.hidden = rest <= 0;
-    moreBtn.innerHTML = `Показати ще ${Math.min(PAGE, rest)} <small>з ${rest}</small>`;
+    if (rest <= 0) return;
+    moreBtn.innerHTML = rest > PAGE ? `Показати ще ${PAGE} <small>з ${rest}</small>` : `Показати ще ${rest}`;
   }
   moreBtn.addEventListener("click", () => {
     const from = limit;
@@ -238,8 +239,11 @@
     $("#resTitle").textContent = title;
     $("#favN").textContent = favs.size ? favs.size : "";
     $("#empty").hidden = count > 0;
+    const allClosed = state.open && !VENUES.some((v) => status(v).open);
     $("#emptyText").textContent = state.fav && !favs.size
       ? "Натисніть ♥ на картці закладу, і він з'явиться тут."
+      : allClosed
+      ? `Зараз усі заклади зачинені. Перші відчиняться о ${VENUES.map((v) => v.open).sort()[0]}.`
       : "Спробуйте іншу назву або приберіть кілька фільтрів.";
     if (key === lastKey) return;
     lastKey = key;
