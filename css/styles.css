@@ -410,3 +410,9 @@ h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em}
   .toggles .sort{margin-left:0}
   .toggles .sort #sort{height:34px;font-size:13.5px}
 }
+
+/* FAQ: heading, questions under it, then the "still have questions" line */
+.faq__in{display:block}
+.faq h2{margin-bottom:8px}
+.faq__list{max-width:820px}
+.faq__more{margin:22px 0 0}
