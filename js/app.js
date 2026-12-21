@@ -186,7 +186,7 @@
     const f = feeText(v);
     const fr = freeText(v);
     const isFav = favs.has(v.id);
-    const cats = v.cats.filter((c) => c !== "other").slice(0, 3).map((c) => catLabel[c]).join(" · ");
+    const cats = v.cats.slice(0, 3).map((c) => catLabel[c]).join(" · ");
     return `<article class="card" style="animation-delay:${Math.min(i % PAGE, 12) * 25}ms">
       <div class="card__media" style="--tile:${tile(v)}">${logoHTML(v, "logo")}</div>
       <button class="fav" type="button" data-fav="${v.id}" aria-pressed="${isFav}" aria-label="${isFav ? "Прибрати з обраного" : "Додати в обране"}: ${esc(v.name)}">${icon("heart")}</button>
