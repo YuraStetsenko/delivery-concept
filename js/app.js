@@ -98,8 +98,11 @@
   const sortLabel = $("#sortLabel");
   const togglesEl = $(".toggles");
   const compactMq = matchMedia("(max-width:1000px)");
+  // on narrow screens the cuisine chips leave the sticky bar and wrap above the cards
   function placeFilters() {
-    (compactMq.matches ? $("#mRow") : togglesEl).appendChild(sortLabel);
+    togglesEl.appendChild(sortLabel);
+    if (compactMq.matches) $("#catalog > .wrap").prepend(chipsEl);
+    else $("#filters .wrap").insertBefore(chipsEl, $("#mRow"));
   }
   compactMq.addEventListener("change", placeFilters);
   placeFilters();
@@ -204,8 +207,8 @@
     </article>`;
   }
 
-  const PAGE = 24;
-  let limit = PAGE;
+  const FIRST = 5, PAGE = 24;
+  let limit = FIRST;
   let lastKey = "";
   let lastList = [];
   const moreBtn = $("#more");
@@ -225,7 +228,7 @@
   const keyOf = (list) => list.map((v) => v.id + status(v).short).join(",") + "|" + [...favs].join(",") + "|" + limit;
 
   function render(userAction) {
-    if (userAction) limit = PAGE;
+    if (userAction) limit = FIRST;
     const list = filtered();
     lastList = list;
     const key = keyOf(list);

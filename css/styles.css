@@ -368,7 +368,7 @@ h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em}
 .m-row{display:none}
 .m-sel select{width:100%;height:40px;border-radius:12px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%235E6873' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center/16px;padding:0 32px 0 12px;font-size:15px;font-weight:600;appearance:none;-webkit-appearance:none;cursor:pointer;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
 .m-sel.is-set select{background-color:var(--ink);color:#fff;box-shadow:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E")}
-@media (min-width:1001px){ .toggles .sort #sort{width:auto;height:36px;border-radius:999px;font-size:14px;font-weight:500;box-shadow:inset 0 0 0 1px #d8d3ce;padding:0 34px 0 14px} }
+@media (min-width:0px){ .toggles .sort #sort{width:auto;height:36px;border-radius:999px;font-size:14px;font-weight:500;box-shadow:inset 0 0 0 1px #d8d3ce;padding:0 34px 0 14px} }
 @media (max-width:1000px){
   .chips{display:none}
   .m-row{display:flex;gap:8px;max-width:560px}
@@ -395,4 +395,18 @@ h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em}
   .l-full{display:none}
   .l-short{display:inline}
   .tgl[data-tgl="fav"] svg{font-size:16px}
+}
+
+/* narrow screens: cuisine chips wrap above the cards; the sticky bar keeps search, toggles and sort */
+@media (max-width:1000px){
+  .m-row{display:none}
+  .catalog > .wrap > .chips{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0;padding:0}
+  .catalog > .wrap > .chips .chip{height:36px;padding:0 13px;font-size:14px}
+  .filters .toggles{margin-top:0}
+  .filters{padding:10px 0}
+  .toggles .sort{margin-left:auto}
+}
+@media (max-width:480px){
+  .toggles .sort{margin-left:0}
+  .toggles .sort #sort{height:34px;font-size:13.5px}
 }
