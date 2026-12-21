@@ -41,6 +41,9 @@ h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em}
 
 /* top bar */
 .topbar{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;height:var(--top)}
+/* anchor jumps stop below the sticky top bar */
+#faq{scroll-margin-top:var(--top)}
+#partners,#couriers{scroll-margin-top:calc(var(--top) + 16px)}
 .topbar__in{display:flex;align-items:center;gap:24px;height:100%}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .brand img{width:40px;height:auto}
