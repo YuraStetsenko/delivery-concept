@@ -375,16 +375,13 @@
     const open = VENUES.filter((v) => status(v, now).open).length;
     const el = $("#openNowHero");
     if (open) {
-      el.textContent = `Зараз ${plural(open, "працює", "працюють", "працюють")} ${open} ${plural(open, "заклад", "заклади", "закладів")}`;
+      el.textContent = `Зараз ${plural(open, "працює", "працюють", "працюють")} ${open} з ${VENUES.length} ${plural(VENUES.length, "закладу", "закладів", "закладів")}`;
     } else {
       const first = VENUES.map((v) => v.open).sort()[0];
       el.textContent = `Перші заклади відчиняються о ${first}`;
       el.previousElementSibling.style.background = "#8e98a1";
       el.previousElementSibling.style.boxShadow = "none";
     }
-    $("#factCount").textContent = VENUES.length;
-    const opens = VENUES.map((v) => v.open).sort(), closes = VENUES.map((v) => v.close).sort();
-    $("#factHours").textContent = `${opens[0]}–${closes[closes.length - 1]}`;
   }
 
   /* ---------- sticky filter bar state ---------- */
