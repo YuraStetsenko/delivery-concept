@@ -38,6 +38,8 @@ h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em}
 .btn--app{background:rgba(255,255,255,.1);color:#fff;min-height:40px;padding:0 14px;font-size:14px}
 .btn--app:hover{background:rgba(255,255,255,.18)}
 .btn--app svg{font-size:14px}
+.topbar__btns{display:flex;gap:8px}
+
 
 /* top bar */
 .topbar{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;height:var(--top)}
@@ -438,3 +440,28 @@ h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em}
 }
 @media (max-width:420px){.hero__try button:nth-of-type(5){display:none}}
 [hidden]{display:none!important}
+
+/* two header buttons on the narrowest phones */
+@media (max-width:360px){
+  .brand__city{display:none}
+  .topbar__in{gap:12px}
+}
+@media (max-width:280px){
+  .topbar__btns{gap:6px}
+  .btn--app{width:36px;min-height:36px}
+  .brand{gap:8px}
+  .brand img{width:30px}
+  .brand__name{font-size:15px}
+  .logo-ph{width:50px;height:32px;font-size:10px}
+}
+
+/* the sort select never gets wider than the screen */
+#sortLabel{min-width:0;max-width:100%}
+.toggles .sort #sort{max-width:100%}
+@media (max-width:230px){
+  .topbar__in{gap:8px}
+  .topbar__btns{gap:4px}
+  .btn--app{width:34px;min-height:34px}
+  .brand__name{font-size:14px}
+  .logo-ph{width:40px;font-size:9px}
+}

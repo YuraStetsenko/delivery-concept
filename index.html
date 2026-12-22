@@ -25,6 +25,7 @@
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
   <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v7h4v-7h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z" fill="currentColor"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7M5.5 9v10.5h4.5v-6h4v6h4.5V9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 3.5v17c0 .8.9 1.3 1.6.9l14.5-8.5c.7-.4.7-1.4 0-1.8L6.6 2.6C5.9 2.2 5 2.7 5 3.5z" fill="currentColor"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-plate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
@@ -43,9 +44,14 @@
       <a href="#partners">Ресторанам</a>
       <a href="#couriers">Кур'єрам</a>
     </nav>
-    <a class="btn btn--app" href="#" data-demo="app">
-      <svg><use href="#i-play"/></svg><span>Застосунок</span>
-    </a>
+    <div class="topbar__btns">
+      <a class="btn btn--app" href="#" data-demo="home" aria-label="На головну">
+        <svg><use href="#i-home"/></svg><span>На головну</span>
+      </a>
+      <a class="btn btn--app" href="#" data-demo="app">
+        <svg><use href="#i-play"/></svg><span>Застосунок</span>
+      </a>
+    </div>
   </div>
 </header>
 
