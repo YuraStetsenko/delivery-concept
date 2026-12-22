@@ -102,6 +102,8 @@ h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em}
 .chip small{font-size:12px;color:var(--muted);font-weight:600}
 .chip[aria-selected="true"]{background:var(--ink);color:#fff;box-shadow:none}
 .chip[aria-selected="true"] small{color:#aab3bb}
+.chip--more{background:transparent;box-shadow:inset 0 0 0 1px #cfc9c3;font-weight:600;color:var(--red-d)}
+.chip--more:hover{box-shadow:inset 0 0 0 1.5px var(--red-d)}
 .toggles{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
 .tgl{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:999px;border:0;background:transparent;box-shadow:inset 0 0 0 1px #d8d3ce;font-size:14px;font-weight:500;cursor:pointer;color:var(--ink-3)}
 .tgl:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}

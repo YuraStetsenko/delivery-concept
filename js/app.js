@@ -99,15 +99,52 @@
     CATS.filter((c) => c.count).map((c) => `<option value="${c.id}">${esc(c.label)} · ${c.count}</option>`).join("");
   function setCat(cat) {
     state.cat = cat;
-    $$(".chip", chipsEl).forEach((c) => c.setAttribute("aria-selected", String(c.dataset.cat === cat)));
+    $$(".chip[data-cat]", chipsEl).forEach((c) => c.setAttribute("aria-selected", String(c.dataset.cat === cat)));
     catSel.value = cat;
     catSel.parentElement.classList.toggle("is-set", cat !== "all");
+    fitChips();
     render(true);
   }
   chipsEl.addEventListener("click", (e) => {
-    const b = e.target.closest(".chip");
+    const b = e.target.closest(".chip[data-cat]");
     if (b) setCat(b.dataset.cat);
   });
+
+  // one row of cuisines, as many as fit, then "more"; the chosen one always stays in view
+  let chipsOpen = false;
+  const moreChip = document.createElement("button");
+  moreChip.type = "button";
+  moreChip.className = "chip chip--more";
+  chipsEl.appendChild(moreChip);
+  moreChip.addEventListener("click", () => { chipsOpen = !chipsOpen; fitChips(); });
+  function fitChips() {
+    const all = $$(".chip[data-cat]", chipsEl);
+    all.forEach((c) => (c.hidden = false));
+    moreChip.hidden = true;
+    if (!chipsEl.offsetParent) return;
+    const top = all[0].offsetTop;
+    if (all[all.length - 1].offsetTop === top) return; // everything fits in one row
+    moreChip.hidden = false;
+    moreChip.setAttribute("aria-expanded", String(chipsOpen));
+    if (chipsOpen) { moreChip.textContent = "Згорнути"; return; }
+    const collapse = (label) => {
+      all.forEach((c) => (c.hidden = false));
+      moreChip.textContent = label;
+      for (let i = all.length - 1; i >= 0 && moreChip.offsetTop !== top; i--) {
+        if (all[i].dataset.cat !== state.cat) all[i].hidden = true;
+      }
+      // fill the gap a wide cuisine left with shorter ones further on
+      all.forEach((c) => { if (c.hidden) { c.hidden = false; if (moreChip.offsetTop !== top) c.hidden = true; } });
+      return all.filter((c) => !c.hidden).length;
+    };
+    // on phones the long label would leave room for only a couple of cuisines
+    if (collapse("Більше категорій") < 4) collapse("Більше");
+  }
+  let chipsW = 0;
+  new ResizeObserver(() => {
+    if (chipsEl.clientWidth !== chipsW) { chipsW = chipsEl.clientWidth; fitChips(); }
+  }).observe(chipsEl);
+  if (document.fonts) document.fonts.ready.then(fitChips);
   catSel.addEventListener("change", () => setCat(catSel.value));
 
   // the sort select lives next to the cuisine select on phones, at the end of the toggles elsewhere
@@ -120,6 +157,7 @@
     togglesEl.appendChild(sortLabel);
     if (compactMq.matches) $("#catalog > .wrap").prepend(chipsEl);
     else $("#filters .wrap").insertBefore(chipsEl, $("#mRow"));
+    fitChips();
   }
   compactMq.addEventListener("change", placeFilters);
   placeFilters();
